@@ -1,0 +1,10 @@
+{
+  "name": "crew-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "esbuild main.jsx --bundle --minify --legal-comments=linked --outfile=../static/portal.js",
+    "test": "node --test tests.cjs"
+  },
+  "dependencies": {"react": "19.3.1", "react-dom": "19.3.1"},
+  "devDependencies": {"esbuild": "0.28.2"}
+}

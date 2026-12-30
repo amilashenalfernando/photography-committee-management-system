@@ -1,23 +1,69 @@
 # Photography Committee Management System
 
-A React 19 and Django application for scheduling photography crews. The committee agrees on availability outside the app. Managers record only the final crew, review the recipients, and confirm the duty.
+**Amila Fernando** · Full-stack portfolio · React 19, Django 5.2, SQLite · Developed with AI assistance
 
-## Example workflow
+A photographer who finishes a workshop at 11:00 cannot report for the next event at 10:45, even if that event starts at 11:00. This runnable demo shows how I handle that scheduling problem, separate crew assignments from notification lists, and prevent duplicate confirmations.
 
-For a workshop starting at 09:00 with an 08:30 report time, the system checks for clashes from 08:30 through the end of coverage in Sri Lanka time. Two assigned photographers and four leadership contacts make up a six-address invitation list if all addresses are distinct. A leader who is also assigned appears only once in the guest list.
+![Local demo showing a two-person workshop and the assignment form](preview.png)
 
-| Feature | How it works |
-| --- | --- |
-| Access | Two managers with equal permissions. Notification recipients do not automatically get access. |
-| Roster | Excel preview and duplicate checks before import. |
-| Scheduling | Drafts, overlap checks, reviewed updates and cancellations. |
-| Calendar | Stable event identifiers and retry protection. Scheduling does not depend on RSVP. |
-| Privacy | Only assigned photographers and designated leadership are included in the invitation list. |
+## Try it locally
 
-## Architecture
+Use Python 3.12 or 3.13. No cloud account, mail credentials or real roster is needed. The compiled frontend is included.
 
-React renders the interface from Django page data. Session cookies and CSRF-protected forms connect the browser to Django. Django validates assignments and records the confirmed operation before contacting Calendar. After a successful sync, it saves the updated schedule.
+```sh
+git clone https://github.com/amilashenalfernando/photography-committee-management-system.git
+cd photography-committee-management-system
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver 127.0.0.1:8000
+```
 
-**Status:** Local demo using SQLite and simulated notifications. PostgreSQL and Google Calendar integration are supported by the code; no live deployment is presented here.
+Open [localhost](http://127.0.0.1:8000/). On Windows use `py -3.12 -m venv .venv` and `.venv\Scripts\Activate.ps1` in PowerShell instead of the two environment commands.
 
-This public overview excludes the operational application, institutional artwork, real rosters and credentials.
+**Local exercise only.** This edition has no login, runs with Django debug mode on loopback, and stores fictional assignments locally. Do not expose it on a network or enter real data.
+
+## A 90-second walkthrough
+
+1. Keep the default workshop times. Select Aya and Leo. Review shows **2 crew and 6 simulated recipients**: four leadership contacts do not count as photographers.
+2. Check the confirmation box and save. The schedule now shows one duty. No email is sent.
+3. Keep Aya on the same date. Change the title to Portraits, report to 10:45, start to 11:00 and end to 12:00. Review rejects the overlap.
+4. Move report to 11:00. Review succeeds because adjacent intervals do not overlap.
+
+## How it works
+
+```mermaid
+sequenceDiagram
+    participant R as React editor
+    participant D as Django
+    participant S as SQLite
+    R->>D: POST crew and schedule with CSRF token
+    D->>S: Check shared crew and overlapping coverage
+    D-->>R: Signed review and simulated recipients
+    R->>D: Confirm reviewed operation
+    D->>S: Recheck conflicts and save once in transaction
+    D-->>R: Refresh schedule
+```
+
+- [React editor](frontend/main.jsx) keeps edits in browser state. Review does not create a booking.
+- [Django views](crew/views.py) validate the roster and times. A signed review expires after ten minutes or a server restart. Signing protects integrity, not secrecy.
+- [Duty model](crew/models.py) stores the day, three local times, a list of fictional crew IDs and a unique operation UUID. Replaying the same confirmation does not create another duty.
+- [Regression tests](crew/tests.py) cover stale reviews, report-time conflicts, adjacent duties, invalid fields, CSRF and replay handling.
+
+## Verify and rebuild
+
+With the virtual environment active, run the following from the repository root. Node 22+ is needed only for frontend work.
+
+```sh
+python manage.py test
+python manage.py makemigrations --check --dry-run
+cd frontend
+npm ci
+npm test
+npm run build
+```
+
+## What stays private
+
+This is an independently written demonstration of the scheduling workflow, not a copy of the operational application. The wider project includes restricted manager accounts, Excel roster validation, PostgreSQL configuration and a Google Calendar adapter. This repository contains no institutional artwork, real rosters, OAuth credentials or external delivery code. It does not claim a production deployment.

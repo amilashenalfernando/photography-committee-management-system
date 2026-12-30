@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f0;color:#173e39;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:14px;background:#113d36;color:white;padding:18px max(5%,calc((100% - 1000px)/2));font-weight:650}
+header b{font-size:30px;color:#cbef86}
+header span{margin-left:auto;background:#cbef86;color:#113d36;padding:5px 12px;white-space:nowrap;border-radius:30px;font-size:13px}
+main{width:min(90%,1000px);margin:36px auto}
+small{letter-spacing:1.5px;font-size:12px;font-weight:750;color:#397267}
+h1{font-size:clamp(30px,5vw,46px);margin:2px 0 24px;letter-spacing:-1.5px}
+h2,h3{margin:0 0 8px;line-height:1.25}
+.layout,.times,fieldset{display:grid;gap:18px;grid-template-columns:1.25fr 1fr}
+section{padding:26px;border:1px solid #d7e0d7;border-radius:18px;background:white;overflow-wrap:anywhere;min-width:0}
+aside{min-width:0}
+aside p{color:#49665f;font-size:15px}
+aside>p{font-size:13px}
+article{border-top:1px solid #d7e0d7;margin-top:18px;padding-top:16px}
+article h3{margin:6px 0}
+.tip,p[role]{background:#e3efce;margin:18px 0}
+p[role]{padding:14px;border-left:4px solid #477529}
+label,legend{display:block;font-weight:600;font-size:14px;margin-top:16px}
+.times{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-transform:capitalize}
+input,button{font:inherit;color:inherit}
+input:not([type=checkbox]){display:block;border:1px solid #bbcfc8;padding:10px;border-radius:8px;margin-top:5px;width:100%;min-width:0;background:white;font-size:16px;font-weight:400}
+fieldset{margin:20px 0 0;padding:0;border:none;gap:8px;grid-template-columns:1fr 1fr}
+legend{margin-bottom:8px}
+fieldset label{background:#f4f6f2;border-radius:8px;padding:12px 6px;cursor:pointer;margin:0}
+fieldset label:has(:checked){background:#dff2bb}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle;accent-color:#174e43;margin:0 8px}
+button{border:0;border-radius:9px;background:#135749;color:white;font-weight:650;padding:13px;width:100%;margin-top:20px;cursor:pointer}
+button:hover{background:#113d36}
+button[type=button]{background:#eef3ee;color:#173e39;margin-top:8px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}section{padding:18px}header{font-size:14px;gap:8px}main{margin-top:22px}.times{grid-template-columns:1fr 1fr}}
